@@ -14,425 +14,522 @@
             --mint: #c9e9d3;
             --coral: #ec765f;
             --line: #d8d8cb;
-            --green: #16834b
+            --green: #16834b;
         }
-        
+
         * {
-            box-sizing: border-box
+            box-sizing: border-box;
         }
-        
+
         body {
             margin: 0;
             color: var(--ink);
             font-family: 'DM Sans', sans-serif;
-            background: var(--paper);
-            background-image: radial-gradient(#d7dfd0 1px, transparent 1px);
-            background-size: 22px 22px
+            background:
+                radial-gradient(circle at 8% 12%, rgba(255, 211, 125, .4), transparent 28%),
+                radial-gradient(circle at 92% 76%, rgba(123, 205, 180, .35), transparent 30%),
+                linear-gradient(135deg, #fff5e5 0%, #e7f6ed 48%, #e7efff 100%);
+            background-attachment: fixed;
         }
-        
+
         header {
-            padding: 30px max(24px, calc((100vw - 1200px)/2));
+            padding: 24px max(24px, calc((100vw - 1200px)/2));
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid var(--line);
-            background: rgba(245, 241, 232, .9)
+            background: linear-gradient(105deg, #123c35, #176b55 58%, #23836d);
+            border-bottom: 3px solid #f1bd55;
+            box-shadow: 0 8px 24px rgba(18, 60, 53, .22);
         }
-        
+
         .brand {
             font-weight: 700;
-            letter-spacing: .08em;
-            text-transform: uppercase
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: #f8fff9;
         }
-        
+
         .brand b {
-            color: var(--coral);
-            font-family: 'Playfair Display';
-            font-size: 1.4em
+            color: #ffd166;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4em;
         }
-        
+
+        .brand:after {
+            content: ' SYSTEM';
+            color: #f1bd55;
+            font-size: .72em;
+        }
+
         .status {
-            font-size: .8rem;
-            color: var(--muted)
+            font-size: .82rem;
+            color: #d7f3e4;
         }
-        
+
         main {
             max-width: 1200px;
             margin: auto;
-            padding: 58px 24px
+            padding: 46px 24px 58px;
         }
-        
+
+        .intro-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
         .intro {
             max-width: 700px;
-            margin-bottom: 38px
         }
-        
+
         .kicker {
-            color: var(--coral);
+            color: #c05a3f;
             font-size: .8rem;
             font-weight: 700;
             letter-spacing: .14em;
-            text-transform: uppercase
+            text-transform: uppercase;
         }
-        
+
         .intro h1 {
-            font: 800 clamp(2.6rem, 7vw, 5.8rem)/.95 'Playfair Display', serif;
-            margin: 13px 0
+            font: 800 clamp(2.5rem, 6.5vw, 5.2rem)/.95 'Playfair Display', serif;
+            margin: 12px 0;
+            background: linear-gradient(100deg, #d65a43, #1a8064 48%, #b57725);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
         }
-        
+
         .intro p {
-            color: var(--muted);
-            font-size: 1.05rem;
-            max-width: 580px
+            color: #355c50;
+            font-size: 1.03rem;
+            font-weight: 500;
+            max-width: 580px;
+            margin: 0;
         }
-        
+
+        .lang-bar {
+            background: rgba(255, 253, 247, .92);
+            border: 1px solid #d5dcd3;
+            border-radius: 18px;
+            padding: 12px 16px;
+            box-shadow: 0 8px 20px rgba(18, 60, 53, .08);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .lang-label {
+            font-size: .78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            color: #176b55;
+            margin-right: 4px;
+        }
+
+        .lang-pills {
+            display: flex;
+            gap: 6px;
+        }
+
+        .lang-pill {
+            border: 1px solid #c6d4cd;
+            background: #fff;
+            color: #173d35;
+            font: 700 .84rem 'DM Sans', sans-serif;
+            padding: 8px 14px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all .2s ease;
+        }
+
+        .lang-pill:hover {
+            border-color: #176b55;
+            background: #e7f6ed;
+        }
+
+        .lang-pill.active {
+            background: #176b55;
+            color: #fff;
+            border-color: #176b55;
+            box-shadow: 0 4px 10px rgba(23, 107, 85, .25);
+        }
+
         .grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 18px
+            gap: 18px;
         }
-        
+
         .card {
-            min-height: 330px;
+            min-height: 360px;
             padding: 26px;
             border: 1px solid var(--line);
-            background: #fffdf7;
+            border-radius: 26px;
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 10px 24px rgba(23, 33, 31, .2);
             position: relative;
             overflow: hidden;
             display: flex;
             flex-direction: column;
-            justify-content: space-between
+            justify-content: space-between;
+            transition: transform .3s ease, box-shadow .3s ease;
         }
-        
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 34px rgba(23, 33, 31, .26);
+        }
+
+        .card:before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(160deg, rgba(16, 31, 28, .45) 0%, rgba(16, 31, 28, .62) 100%);
+            pointer-events: none;
+        }
+
+        .card > * {
+            position: relative;
+            z-index: 1;
+        }
+
         .card:nth-child(1) {
-            background: linear-gradient(135deg, #f7d5c8, #fffdf7)
+            --accent: #eb725b;
+            background-image: url('/static/images/image%203.jpeg');
         }
-        
+
         .card:nth-child(2) {
-            background: linear-gradient(135deg, #cbe8d3, #fffdf7)
+            --accent: #208a63;
+            background-image: url('/static/images/image.jpeg');
         }
-        
+
         .card:nth-child(3) {
-            background: linear-gradient(135deg, #d6e1eb, #fffdf7)
+            --accent: #3976a5;
+            background-image: url('/static/images/image%202.jpg');
         }
-        
+
         .card:nth-child(4) {
-            background: linear-gradient(135deg, #f1dfb5, #fffdf7)
+            --accent: #bd812b;
+            background-image: url('/static/images/image%201.jpg');
         }
-        
+
         .num {
             font-size: .75rem;
+            font-weight: 700;
             letter-spacing: .12em;
-            color: var(--muted)
+            color: #fff2a8;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, .55);
         }
-        
-        h2 {
-            font: 800 2rem 'Playfair Display';
-            margin: 12px 0 5px
+
+        .card h2 {
+            font: 800 2.05rem 'Playfair Display', serif;
+            margin: 10px 0 6px;
+            color: #fff;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, .6);
         }
-        
+
         .desc {
-            color: var(--muted);
-            margin: 0 0 16px
+            color: #f4f7f5;
+            font-weight: 500;
+            margin: 0 0 14px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, .7);
         }
-        
+
         .actions {
             display: flex;
-            gap: 9px;
+            gap: 8px;
             align-items: center;
-            flex-wrap: wrap
+            flex-wrap: wrap;
+            margin-top: 10px;
         }
-        
+
         button,
         .file-label {
             border: 0;
-            padding: 11px 15px;
-            background: var(--ink);
-            color: white;
-            font: 700 .86rem 'DM Sans';
-            cursor: pointer
+            padding: 10px 15px;
+            background: var(--accent, var(--ink));
+            color: #fff;
+            font: 700 .85rem 'DM Sans', sans-serif;
+            border-radius: 12px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: opacity .2s ease, transform .15s ease;
         }
-        
-        button:hover,
+
+        button:hover:not(:disabled),
         .file-label:hover {
-            background: var(--coral)
+            opacity: .92;
+            transform: translateY(-1px);
         }
-        
-        button.secondary {
-            background: transparent;
-            color: var(--ink);
-            border: 1px solid var(--ink)
+
+        button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
         }
-        
+
+        button.secondary,
+        .file-label.secondary {
+            background: rgba(255, 255, 255, .18);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, .85);
+            backdrop-filter: blur(4px);
+        }
+
         input[type=file] {
-            display: none
+            display: none;
         }
-        
+
         textarea {
             width: 100%;
-            height: 74px;
-            border: 1px solid var(--line);
+            height: 82px;
+            border: 1px solid rgba(255, 255, 255, .6);
+            border-radius: 12px;
             padding: 12px;
             font: inherit;
             resize: vertical;
-            background: #fffdf7
+            background: rgba(255, 253, 247, .96);
+            color: var(--ink);
         }
-        
-        .camera {
+
+        .media-box {
             width: 100%;
-            height: 150px;
+            height: 155px;
             object-fit: cover;
-            background: #1e2925;
-            margin: 8px 0
+            object-position: center 20%;
+            background: rgba(18, 30, 27, .75);
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, .35);
+            margin: 10px 0 4px;
+            display: block;
         }
-        
+
+        .hidden {
+            display: none !important;
+        }
+
         .result {
             font-size: .88rem;
             min-height: 22px;
-            color: var(--muted)
+            color: #fff;
+            font-weight: 500;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, .65);
         }
-        
+
         .result strong {
-            color: var(--ink)
+            color: #fff3bd;
         }
-        
+
+        .match-pills {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        .match-pill {
+            background: rgba(255, 255, 255, .2);
+            border: 1px solid rgba(255, 255, 255, .65);
+            color: #fff;
+            font-size: .75rem;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+
+        .match-pill:hover {
+            background: rgba(255, 255, 255, .35);
+        }
+
+        .score-bars {
+            margin-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            max-width: 280px;
+        }
+
+        .score-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: .74rem;
+            color: #f0fff6;
+            font-weight: 700;
+        }
+
+        .score-name {
+            width: 62px;
+        }
+
+        .score-track {
+            flex: 1;
+            height: 6px;
+            background: rgba(255, 255, 255, .24);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .score-fill {
+            height: 100%;
+            background: #9ef0c2;
+            border-radius: 999px;
+        }
+
+        .score-pct {
+            width: 34px;
+            text-align: right;
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: .72rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(255, 243, 189, .22);
+            border: 1px solid rgba(255, 243, 189, .55);
+            color: #fff3bd;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+
         .dock {
-            margin-top: 48px;
-            padding: 24px 0;
-            border-top: 2px solid var(--ink)
+            margin-top: 44px;
+            padding: 28px;
+            border: 1px solid rgba(255, 255, 255, .7);
+            border-radius: 28px;
+            background: linear-gradient(120deg, #123b4a 0%, #176a62 55%, #315b78 100%);
+            box-shadow: 0 18px 38px rgba(18, 59, 74, .25);
         }
-        
+
         .dock-head {
             display: flex;
             justify-content: space-between;
-            align-items: baseline
+            align-items: baseline;
+            gap: 12px;
+            flex-wrap: wrap;
         }
-        
+
         .dock h2 {
-            font-size: 2.3rem;
-            margin: 0
+            font: 800 2.15rem 'Playfair Display', serif;
+            margin: 0;
+            color: #fff0b3;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, .35);
         }
-        
+
+        .dock .status {
+            color: #b9ffe1;
+            font-weight: 700;
+        }
+
         .song-list {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 12px;
-            margin-top: 20px
+            margin-top: 20px;
         }
-        
+
         .track {
             display: flex;
             gap: 12px;
             padding: 13px;
             background: #fffdf7;
             border: 1px solid var(--line);
-            min-width: 0
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(23, 33, 31, .08);
+            min-width: 0;
+            transition: transform .2s ease, border-color .2s ease;
         }
-        
+
+        .track:hover {
+            transform: translateY(-3px);
+            border-color: var(--coral);
+        }
+
         .album-art {
-            width: 64px;
-            height: 64px;
+            width: 66px;
+            height: 66px;
             object-fit: cover;
+            border-radius: 10px;
             background: #dfe4d9;
-            flex: none
+            flex: none;
         }
-        
+
         .track-info {
-            min-width: 0
+            min-width: 0;
+            flex: 1;
         }
-        
+
         .song-name {
             font-weight: 700;
+            color: #146b4b;
             white-space: nowrap;
             overflow: hidden;
-            text-overflow: ellipsis
+            text-overflow: ellipsis;
         }
-        
+
         .artist {
-            color: var(--muted);
+            color: #5b6d68;
             font-size: .82rem;
-            margin: 4px 0 9px;
+            margin: 4px 0 6px;
             white-space: nowrap;
             overflow: hidden;
-            text-overflow: ellipsis
+            text-overflow: ellipsis;
         }
-        
+
+        .track audio {
+            width: 100%;
+            height: 30px;
+            margin: 2px 0 6px;
+        }
+
         .spotify-link {
             color: var(--green);
             font-size: .78rem;
             font-weight: 700;
-            text-decoration: none
+            text-decoration: none;
         }
-        
+
+        .spotify-link:hover {
+            text-decoration: underline;
+        }
+
         .error {
-            color: #b03f31;
+            color: #8f2d21;
             background: #fae0d9;
-            padding: 12px;
-            margin-top: 16px
-        }
-        
-        .hero-preview {
-            width: 100%;
-            height: 110px;
-            object-fit: cover;
-            margin-top: 12px;
-            display: none
-        }
-        
-        @media(max-width:760px) {
-            header {
-                padding: 22px 18px
-            }
-            .status {
-                display: none
-            }
-            main {
-                padding: 40px 18px
-            }
-            .grid {
-                grid-template-columns: 1fr
-            }
-            .card {
-                min-height: 300px
-            }
-            .song-list {
-                grid-template-columns: 1fr
-            }
-            .intro h1 {
-                font-size: 3.5rem
-            }
-        }
-    </style>
-    <style>
-        .card {
-            border-radius: 26px;
-            background-size: cover!important;
-            background-position: center!important;
-            box-shadow: 0 10px 24px rgba(23, 33, 31, .2);
-            transition: transform .35s ease, box-shadow .35s ease, filter .35s ease
-        }
-        
-        .card:hover {
-            transform: translateY(-8px) rotate(-.4deg);
-            box-shadow: 0 20px 38px rgba(23, 33, 31, .28);
-            filter: saturate(1.12)
-        }
-        
-        .card:nth-child(1) {
-            background-image: linear-gradient(135deg, rgba(236, 118, 95, .38), rgba(23, 33, 31, .08)), url('static/images/image%203.jpeg')!important
-        }
-        
-        .card:nth-child(2) {
-            background-image: linear-gradient(135deg, rgba(22, 131, 75, .38), rgba(23, 33, 31, .08)), url('static/images/image.jpeg')!important
-        }
-        
-        .card:nth-child(3) {
-            background-image: linear-gradient(135deg, rgba(41, 93, 126, .42), rgba(23, 33, 31, .08)), url('static/images/image%202.jpg')!important
-        }
-        
-        .card:nth-child(4) {
-            background-image: linear-gradient(135deg, rgba(170, 111, 35, .42), rgba(23, 33, 31, .08)), url('static/images/image%201.jpg')!important
-        }
-        
-        .card:before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, rgba(255, 255, 255, .1), rgba(23, 33, 31, .08));
-            pointer-events: none
-        }
-        
-        .card>div {
-            background: transparent;
-            border: 0;
-            border-radius: 0;
-            padding: 0;
-            box-shadow: none;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, .85)
-        }
-        
-        .card h2,
-        .card .num {
-            color: #fff;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, .85)
-        }
-        
-        .card .num {
-            color: #fff3bd
-        }
-        
-        .card .desc {
-            color: #fff;
-            font-weight: 600;
-            text-shadow: 0 2px 9px rgba(0, 0, 0, .9)
-        }
-        
-        .card .result {
-            color: #fff;
-            text-shadow: 0 2px 9px rgba(0, 0, 0, .9)
-        }
-        
-        .card>.actions {
-            background: transparent
-        }
-        
-        .card select {
-            border: 0;
             border-radius: 12px;
-            padding: 10px;
-            background: #fff;
-            color: var(--ink)
+            padding: 14px;
+            margin-top: 16px;
+            font-weight: 600;
         }
-        
-        .track {
-            border-radius: 16px;
-            box-shadow: 0 4px 12px rgba(23, 33, 31, .08)
-        }
-        
-        .track:hover {
-            transform: translateY(-4px);
-            border-color: var(--coral);
-            box-shadow: 0 10px 22px rgba(23, 33, 31, .14)
-        }
-        
-        .track audio {
-            width: 100%;
-            height: 30px;
-            margin: 4px 0 6px
-        }
-        
-        .dock {
-            margin-top: 48px!important;
-            padding: 30px!important;
-            border: 1px solid rgba(255, 255, 255, .7)!important;
-            border-radius: 30px!important;
-            background: linear-gradient(120deg, #123b4a 0%, #176a62 55%, #315b78 100%)!important;
-            box-shadow: 0 18px 38px rgba(18, 59, 74, .25)!important
-        }
-        
-        .dock h2 {
-            color: #fff0b3!important;
-            text-shadow: 0 2px 8px rgba(0, 0, 0, .35)
-        }
-        
+
         .site-footer {
-            padding: 24px 0 8px;
+            padding: 26px 0 8px;
             color: #236552;
             text-align: center;
             font-size: .78rem;
             font-weight: 700;
             letter-spacing: .08em;
-            text-transform: uppercase
+            text-transform: uppercase;
         }
-        
+
         .team-credit {
             margin-bottom: 10px;
             color: #b57725;
             font-size: .82rem;
             letter-spacing: .04em;
-            text-transform: none
+            text-transform: none;
         }
-        
+
         .team-credit:after {
             content: '';
             display: block;
@@ -440,234 +537,32 @@
             height: 2px;
             margin: 10px auto 0;
             background: #ed6c4f;
-            border-radius: 2px
+            border-radius: 2px;
         }
-        
-        body {
-            background: linear-gradient(135deg, #fff0e4 0%, #eef9e9 48%, #e8f0ff 100%)!important;
-            background-attachment: fixed!important
+
+        @media(max-width:860px) {
+            .song-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
-        
-        .brand {
-            color: #1c6a55!important;
-            letter-spacing: .1em
-        }
-        
-        .brand b {
-            color: #ed6c4f!important
-        }
-        
-        .brand:after {
-            content: ' SYSTEM';
-            color: #bb7a25;
-            font-size: .72em
-        }
-        
-        .intro h1 {
-            background: linear-gradient(100deg, #d65a43, #1a8064 48%, #b57725);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent
-        }
-        
-        .intro p {
-            color: #40534d;
-            font-weight: 500
-        }
-        
-        .kicker {
-            color: #c05a3f
-        }
-        
-        .card:nth-child(1) {
-            --accent: #eb725b
-        }
-        
-        .card:nth-child(2) {
-            --accent: #208a63
-        }
-        
-        .card:nth-child(3) {
-            --accent: #3976a5
-        }
-        
-        .card:nth-child(4) {
-            --accent: #bd812b
-        }
-        
-        .card .num {
-            color: #fff2a8
-        }
-        
-        .card button,
-        .card .file-label {
-            background: var(--accent);
-            border-radius: 12px
-        }
-        
-        .card button.secondary {
-            background: rgba(255, 255, 255, .25);
-            color: #fff;
-            border-color: #fff
-        }
-        
-        .card select {
-            color: #173d35;
-            font-weight: 700
-        }
-        
-        .dock .status {
-            color: #477065
-        }
-        
-        .status {
-            color: #d7f3e4!important
-        }
-        
-        .brand {
-            color: #f8fff9!important
-        }
-        
-        .brand b {
-            color: #ffd166!important
-        }
-        
-        .intro h1 {
-            letter-spacing: 0
-        }
-        
-        .intro p {
-            color: #355c50!important
-        }
-        
-        .card:nth-child(1) {
-            --card-title: #fff4b0;
-            --card-copy: #ffd9cf;
-            --card-result: #ffe8a0;
-            --card-number: #fff0a8;
-        }
-        
-        .card:nth-child(2) {
-            --card-title: #dfffe8;
-            --card-copy: #f1fff8;
-            --card-result: #c1ffd8;
-            --card-number: #f5ff99;
-        }
-        
-        .card:nth-child(3) {
-            --card-title: #d7eeff;
-            --card-copy: #edf8ff;
-            --card-result: #bfe5ff;
-            --card-number: #ffe28c;
-        }
-        
-        .card:nth-child(4) {
-            --card-title: #ffe9a8;
-            --card-copy: #fff2c8;
-            --card-result: #ffd886;
-            --card-number: #fffdd5;
-        }
-        
-        .card h2,
-        .card .desc,
-        .card .result,
-        .card .num {
-            text-shadow: 0 2px 8px rgba(255, 255, 255, .72), 0 2px 8px rgba(18, 45, 38, .6)!important
-        }
-        
-        .card h2 {
-            font-size: 2.15rem!important
-        }
-        
-        .card:nth-child(1) h2 {
-            color: var(--card-title)!important
-        }
-        
-        .card:nth-child(1) .desc {
-            color: var(--card-copy)!important
-        }
-        
-        .card:nth-child(1) .result {
-            color: var(--card-result)!important
-        }
-        
-        .card:nth-child(1) .num {
-            color: var(--card-number)!important
-        }
-        
-        .card:nth-child(2) h2 {
-            color: var(--card-title)!important
-        }
-        
-        .card:nth-child(2) .desc {
-            color: var(--card-copy)!important
-        }
-        
-        .card:nth-child(2) .result {
-            color: var(--card-result)!important
-        }
-        
-        .card:nth-child(2) .num {
-            color: var(--card-number)!important
-        }
-        
-        .card:nth-child(3) h2 {
-            color: var(--card-title)!important
-        }
-        
-        .card:nth-child(3) .desc {
-            color: var(--card-copy)!important
-        }
-        
-        .card:nth-child(3) .result {
-            color: var(--card-result)!important
-        }
-        
-        .card:nth-child(3) .num {
-            color: var(--card-number)!important
-        }
-        
-        .card:nth-child(4) h2 {
-            color: var(--card-title)!important
-        }
-        
-        .card:nth-child(4) .desc {
-            color: var(--card-copy)!important
-        }
-        
-        .card:nth-child(4) .result {
-            color: var(--card-result)!important
-        }
-        
-        .card:nth-child(4) .num {
-            color: var(--card-number)!important
-        }
-        
-        .dock .status {
-            color: #b9ffe1!important
-        }
-        
-        .dock .result {
-            color: #e3fff4!important
-        }
-        
-        .dock .track .song-name {
-            color: #146b4b!important
-        }
-        
-        .dock .track .artist {
-            color: #5b6d68!important
-        }
-        
-        header {
-            background: linear-gradient(105deg, #123c35, #176b55 58%, #23836d)!important;
-            border-bottom: 3px solid #f1bd55!important;
-            box-shadow: 0 8px 24px rgba(18, 60, 53, .22)!important
-        }
-        
-        body {
-            background: radial-gradient(circle at 8% 12%, rgba(255, 211, 125, .4), transparent 28%), radial-gradient(circle at 92% 76%, rgba(123, 205, 180, .35), transparent 30%), linear-gradient(135deg, #fff5e5 0%, #e7f6ed 48%, #e7efff 100%)!important;
-            background-attachment: fixed!important
+
+        @media(max-width:760px) {
+            header {
+                padding: 18px;
+            }
+            main {
+                padding: 32px 16px;
+            }
+            .grid,
+            .song-list {
+                grid-template-columns: 1fr;
+            }
+            .card {
+                min-height: 320px;
+            }
+            .dock {
+                padding: 20px;
+            }
         }
     </style>
 </head>
@@ -678,69 +573,156 @@
         <div class="status" id="status">Connecting to your music desk...</div>
     </header>
     <main>
-        <section class="intro">
-            <div class="kicker">Four ways in</div>
-            <h1>Find the song<br>that feels right.</h1>
-            <p>Recognise a Telugu star, read a mood, speak a thought, or type a name. Your next soundtrack appears below.</p>
-        </section>
+        <div class="intro-row">
+            <section class="intro">
+                <div class="kicker">Four ways in</div>
+                <h1>Find the song<br>that feels right.</h1>
+                <p>Recognise a Telugu star, read a mood from camera or photo, speak a thought, or type a search. Top hit songs appear below.</p>
+            </section>
+            <div class="lang-bar" role="group" aria-label="Language filter">
+                <span class="lang-label">Language</span>
+                <div class="lang-pills">
+                    <button type="button" class="lang-pill active" data-lang="Telugu">Telugu</button>
+                    <button type="button" class="lang-pill" data-lang="Hindi">Hindi</button>
+                    <button type="button" class="lang-pill" data-lang="English">English</button>
+                </div>
+                <select id="language" class="hidden" aria-label="Song language">
+                    <option value="Telugu">Telugu</option>
+                    <option value="Hindi">Hindi</option>
+                    <option value="English">English</option>
+                </select>
+            </div>
+        </div>
+
         <section class="grid">
             <article class="card">
-                <div><span class="num">01 / LOOK</span>
+                <div>
+                    <span class="num">01 / LOOK <span class="badge" id="celebCountBadge">27 stars</span></span>
                     <h2>Celebrity lens</h2>
-                    <p class="desc">Upload a portrait and discover that artist's top tracks.</p><input id="imageInput" type="file" accept="image/*"><label class="file-label" for="imageInput">Choose portrait</label><img id="heroPreview" class="hero-preview" alt="Selected portrait"></div>
-                <div
-                    class="actions"><button id="recogniseBtn">Recognise</button><span class="result" id="imageResult"></span></div>
-            </article>
-            <article class="card">
-                <div><span class="num">02 / FEEL</span>
-                    <h2>Face & feeling</h2>
-                    <p class="desc">Let the camera read the room, then choose your language.</p><video id="camera" class="camera" autoplay muted playsinline></video>
-                    <div class="actions"><button id="startCamera">Start camera</button><button class="secondary" id="detectEmotion">Read mood</button><button class="secondary" id="stopCamera">Stop</button></div>
+                    <p class="desc">Upload a celebrity portrait to recognise who it is and fetch their top hit songs.</p>
+                    <div class="actions" style="margin-top:0">
+                        <input id="imageInput" type="file" accept="image/*">
+                        <label class="file-label" for="imageInput">Choose portrait</label>
+                    </div>
+                    <img id="heroPreview" class="media-box hidden" alt="Selected celebrity portrait">
+                    <div id="heroMatches" class="match-pills"></div>
                 </div>
-                <div class="actions"><span class="result" id="emotionResult">No mood read yet.</span><select id="language" aria-label="Song language"><option>Telugu</option><option>Hindi</option><option>English</option></select><button id="moodSongs">Find songs</button></div>
+                <div class="actions">
+                    <button type="button" id="recogniseBtn">Recognise</button>
+                    <span class="result" id="imageResult"></span>
+                </div>
             </article>
+
             <article class="card">
-                <div><span class="num">03 / SAY</span>
+                <div>
+                    <span class="num">02 / FEEL</span>
+                    <h2>Face &amp; feeling</h2>
+                    <p class="desc">Detect emotion from your live camera or upload a face photo, then get matching songs.</p>
+                    <video id="camera" class="media-box" autoplay muted playsinline></video>
+                    <img id="emotionPreview" class="media-box hidden" alt="Selected emotion portrait">
+                    <div class="actions">
+                        <button type="button" id="startCamera">Start camera</button>
+                        <button type="button" class="secondary" id="detectEmotion">Read mood</button>
+                        <button type="button" class="secondary" id="stopCamera">Stop</button>
+                        <input id="emotionImageInput" type="file" accept="image/*">
+                        <label class="file-label secondary" for="emotionImageInput">Upload face</label>
+                    </div>
+                    <div id="emotionScores" class="score-bars"></div>
+                </div>
+                <div class="actions">
+                    <span class="result" id="emotionResult">No mood read yet.</span>
+                    <button type="button" id="moodSongs">Find songs</button>
+                </div>
+            </article>
+
+            <article class="card">
+                <div>
+                    <span class="num">03 / SAY</span>
                     <h2>Voice search</h2>
-                    <p class="desc">Say a celebrity, mood, or song idea. The browser turns it into a search.</p>
+                    <p class="desc">Speak a celebrity, mood, or song idea. Voice language follows your selected filter (<strong id="voiceLangHint">Telugu</strong>).</p>
                     <div class="result" id="voiceResult">Ready when you are.</div>
                 </div>
-                <div class="actions"><button id="voiceBtn">Start listening</button><button class="secondary" id="stopVoice">Stop</button></div>
+                <div class="actions">
+                    <button type="button" id="voiceBtn">Start listening</button>
+                    <button type="button" class="secondary" id="stopVoice">Stop</button>
+                </div>
             </article>
+
             <article class="card">
-                <div><span class="num">04 / TYPE</span>
+                <div>
+                    <span class="num">04 / TYPE</span>
                     <h2>Text search</h2>
-                    <p class="desc">Search the Spotify catalogue by celebrity, feeling, or exact song.</p><textarea id="textInput" placeholder="Try: Prabhas, happy Telugu songs..."></textarea></div>
-                <div class="actions"><button id="textBtn">Search Spotify</button><span class="result" id="textResult"></span></div>
+                    <p class="desc">Search top hit songs by celebrity, feeling, movie, or exact song title.</p>
+                    <textarea id="textInput" placeholder="Try: Prabhas, happy Telugu songs, Arijit Singh, or Believer..."></textarea>
+                </div>
+                <div class="actions">
+                    <button type="button" id="textBtn">Find songs</button>
+                    <span class="result" id="textResult"></span>
+                </div>
             </article>
         </section>
-        <section class="dock">
+
+        <section class="dock" id="resultsDock">
             <div class="dock-head">
-                <h2 id="resultsTitle">Your listening list</h2><span class="status" id="resultCount"></span></div>
+                <h2 id="resultsTitle">Your listening list</h2>
+                <span class="status" id="resultCount"></span>
+            </div>
             <div id="songResult">
                 <p class="result">Recommendations will land here.</p>
             </div>
         </section>
+
         <footer class="site-footer">
             <div class="team-credit">Developed by G Sai Kiran, K Pranav, K Prakash, and Konda Reddy</div>
             <div>&copy; 2026 GSK RAGA SYSTEM. All rights reserved.</div>
         </footer>
     </main>
+
     <script>
         const $ = id => document.getElementById(id);
-        let stream, recognition, emotion;
+        const VOICE_LOCALES = {
+            Telugu: 'te-IN',
+            Hindi: 'hi-IN',
+            English: 'en-IN',
+        };
+        let stream = null;
+        let recognition = null;
+        let emotion = null;
+        let searchRequest = null;
+
+        function currentLanguage() {
+            return $('language').value || 'Telugu';
+        }
+
+        function setLanguage(lang) {
+            $('language').value = lang;
+            $('voiceLangHint').textContent = lang;
+            document.querySelectorAll('.lang-pill').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+            if (emotion) {
+                fetchEmotionSongs(emotion, lang);
+            }
+        }
+
+        document.querySelectorAll('.lang-pill').forEach(btn => {
+            btn.onclick = () => setLanguage(btn.dataset.lang);
+        });
 
         function showError(message) {
             $('resultCount').textContent = '';
-            $('songResult').innerHTML = '<div class="error">' + message + '</div>';
+            const box = document.createElement('div');
+            box.className = 'error';
+            box.textContent = message;
+            $('songResult').replaceChildren(box);
         }
 
         function renderTracks(tracks, title) {
             $('resultsTitle').textContent = title;
-            $('resultCount').textContent = tracks.length + ' tracks';
+            $('resultCount').textContent = tracks.length + (tracks.length === 1 ? ' track' : ' tracks');
             if (!tracks.length) {
                 showError('No tracks found for that search.');
-                return
+                return;
             }
             const list = document.createElement('div');
             list.className = 'song-list';
@@ -749,101 +731,225 @@
                 item.className = 'track';
                 const art = document.createElement('img');
                 art.className = 'album-art';
-                art.src = track.album_art || 'static/images/image.jpeg';
-                art.alt = '';
+                art.loading = 'lazy';
+                art.src = track.album_art || '/static/images/image.jpeg';
+                art.alt = track.name || 'Album art';
+                art.onerror = () => {
+                    art.onerror = null;
+                    art.src = '/static/images/image.jpeg';
+                };
                 const info = document.createElement('div');
                 info.className = 'track-info';
-                info.innerHTML = '<div class="song-name"></div><div class="artist"></div><a class="spotify-link" target="_blank" rel="noopener">Open in Spotify</a>';
-                info.querySelector('.song-name').textContent = track.name;
-                info.querySelector('.artist').textContent = track.artist;
-                info.querySelector('a').href = track.url;
+                const titleEl = document.createElement('div');
+                titleEl.className = 'song-name';
+                titleEl.textContent = track.name || 'Unknown track';
+                titleEl.title = track.name || '';
+                const artistEl = document.createElement('div');
+                artistEl.className = 'artist';
+                artistEl.textContent = track.artist || 'Unknown artist';
+                artistEl.title = track.artist || '';
+                info.append(titleEl, artistEl);
                 if (track.preview_url) {
                     const audio = document.createElement('audio');
                     audio.controls = true;
+                    audio.preload = 'none';
                     audio.src = track.preview_url;
-                    audio.title = 'Play preview';
-                    info.insertBefore(audio, info.querySelector('a'))
+                    audio.title = 'Play 30s preview';
+                    audio.onplay = () => {
+                        document.querySelectorAll('.track audio').forEach(other => {
+                            if (other !== audio && !other.paused) other.pause();
+                        });
+                    };
+                    info.append(audio);
                 }
+                const link = document.createElement('a');
+                link.className = 'spotify-link';
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+                link.href = track.url || '#';
+                link.textContent = 'Open in Spotify';
+                info.append(link);
                 item.append(art, info);
-                list.append(item)
+                list.append(item);
             });
-            $('songResult').replaceChildren(list)
+            $('songResult').replaceChildren(list);
         }
-        let searchRequest;
+
         async function api(path, options) {
             const response = await fetch(path, options);
             const contentType = response.headers.get('content-type') || '';
             const data = contentType.includes('application/json') ? await response.json() : {};
             if (!response.ok) throw Error(data.error || 'Something went wrong');
-            return data
+            return data;
         }
-        async function search(keyword) {
+
+        async function search(keyword, sourceStatusId) {
             if (searchRequest) searchRequest.abort();
             searchRequest = new AbortController();
             $('resultCount').textContent = 'Searching...';
+            if (sourceStatusId) $(sourceStatusId).textContent = 'Searching top hits...';
             try {
                 const data = await api('/recommend_song', {
                     method: 'POST',
                     signal: searchRequest.signal,
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
+                    headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
                         keyword,
-                        language: $('language').value
-                    })
+                        language: currentLanguage(),
+                    }),
                 });
-                renderTracks(data.tracks, data.title)
+                renderTracks(data.tracks, data.title);
+                if (sourceStatusId) $(sourceStatusId).textContent = 'Showing ' + data.tracks.length + ' hits.';
             } catch (error) {
-                if (error.name !== 'AbortError') showError(error.message)
+                if (error.name !== 'AbortError') {
+                    showError(error.message);
+                    if (sourceStatusId) $(sourceStatusId).textContent = error.message;
+                }
             }
         }
-        $('status').textContent = 'Music desk ready';
+
+        async function fetchEmotionSongs(selectedEmotion, lang) {
+            $('resultCount').textContent = 'Searching...';
+            try {
+                const data = await api('/recommend_songs', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        emotion: selectedEmotion,
+                        language: lang || currentLanguage(),
+                    }),
+                });
+                renderTracks(data.tracks, data.title);
+            } catch (error) {
+                showError(error.message);
+            }
+        }
+
+        // Health check on load
+        api('/health').then(info => {
+            if (info.celebrity_classes) {
+                $('celebCountBadge').textContent = info.celebrity_classes + ' stars';
+            }
+            const source = info.spotify_configured ? 'Spotify API ready' : 'Music desk ready (iTunes & Deezer)';
+            $('status').textContent = source;
+        }).catch(() => {
+            $('status').textContent = 'Music desk ready';
+        });
+
+        // 01 / Celebrity recognition
         $('imageInput').onchange = () => {
             const file = $('imageInput').files[0];
-            if (file) $('heroPreview').src = URL.createObjectURL(file), $('heroPreview').style.display = 'block'
+            if (file) {
+                $('heroPreview').src = URL.createObjectURL(file);
+                $('heroPreview').classList.remove('hidden');
+                $('heroMatches').replaceChildren();
+                $('imageResult').textContent = 'Ready to recognise.';
+            }
         };
-        $('recogniseBtn').onclick = async() => {
+
+        $('recogniseBtn').onclick = async () => {
             const file = $('imageInput').files[0];
             if (!file) {
                 $('imageResult').textContent = 'Choose an image first.';
-                return
+                return;
             }
             $('recogniseBtn').disabled = true;
-            $('imageResult').textContent = 'Recognising image...';
+            $('imageResult').textContent = 'Recognising celebrity...';
+            $('heroMatches').replaceChildren();
             const form = new FormData();
             form.append('file', file);
             try {
-                const data = await api('/predict', {
-                    method: 'POST',
-                    body: form
-                });
-                $('imageResult').innerHTML = '<strong>' + data.hero + '</strong> · ' + (data.confidence * 100).toFixed(1) + '%';
-                search(data.hero)
+                const data = await api('/predict', { method: 'POST', body: form });
+                const pct = (data.confidence * 100).toFixed(1);
+                const strong = document.createElement('strong');
+                strong.textContent = data.hero;
+                $('imageResult').replaceChildren(strong, document.createTextNode(' · ' + pct + '%'));
+
+                if (Array.isArray(data.top_matches) && data.top_matches.length > 1) {
+                    data.top_matches.forEach(m => {
+                        const pill = document.createElement('button');
+                        pill.type = 'button';
+                        pill.className = 'match-pill';
+                        pill.textContent = m.hero + ' ' + (m.confidence * 100).toFixed(0) + '%';
+                        pill.onclick = () => {
+                            const s = document.createElement('strong');
+                            s.textContent = m.hero;
+                            $('imageResult').replaceChildren(s, document.createTextNode(' · ' + (m.confidence * 100).toFixed(1) + '%'));
+                            search(m.hero_key || m.hero);
+                        };
+                        $('heroMatches').append(pill);
+                    });
+                }
+                search(data.hero_key || data.hero);
             } catch (error) {
-                $('imageResult').textContent = error.message
+                $('imageResult').textContent = error.message;
             } finally {
-                $('recogniseBtn').disabled = false
+                $('recogniseBtn').disabled = false;
             }
         };
-        $('startCamera').onclick = async() => {
+
+        // 02 / Emotion detection (camera + image upload)
+        function renderEmotionResult(data) {
+            emotion = data.emotion;
+            const strong = document.createElement('strong');
+            strong.textContent = emotion;
+            $('emotionResult').replaceChildren(
+                strong,
+                document.createTextNode(' · ' + (data.confidence * 100).toFixed(1) + '%')
+            );
+            const bars = $('emotionScores');
+            bars.replaceChildren();
+            if (data.scores && typeof data.scores === 'object') {
+                Object.entries(data.scores)
+                    .sort((a, b) => b[1] - a[1])
+                    .slice(0, 3)
+                    .forEach(([label, score]) => {
+                        const row = document.createElement('div');
+                        row.className = 'score-row';
+                        const name = document.createElement('span');
+                        name.className = 'score-name';
+                        name.textContent = label;
+                        const track = document.createElement('div');
+                        track.className = 'score-track';
+                        const fill = document.createElement('div');
+                        fill.className = 'score-fill';
+                        fill.style.width = Math.max(2, Math.round(score * 100)) + '%';
+                        track.append(fill);
+                        const pct = document.createElement('span');
+                        pct.className = 'score-pct';
+                        pct.textContent = Math.round(score * 100) + '%';
+                        row.append(name, track, pct);
+                        bars.append(row);
+                    });
+            }
+        }
+
+        $('startCamera').onclick = async () => {
             try {
-                stream = await navigator.mediaDevices.getUserMedia({
-                    video: true
-                });
-                $('camera').srcObject = stream
+                if (stream) stream.getTracks().forEach(t => t.stop());
+                stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                $('emotionPreview').classList.add('hidden');
+                $('camera').classList.remove('hidden');
+                $('camera').srcObject = stream;
+                $('emotionResult').textContent = 'Camera ready. Click Read mood.';
             } catch (error) {
-                $('emotionResult').textContent = 'Camera permission is needed.'
+                $('emotionResult').textContent = 'Camera permission denied. Try Upload face instead.';
             }
         };
+
         $('stopCamera').onclick = () => {
-            if (stream) stream.getTracks().forEach(track => track.stop()), $('camera').srcObject = null
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+                stream = null;
+            }
+            $('camera').srcObject = null;
         };
-        $('detectEmotion').onclick = async() => {
+
+        $('detectEmotion').onclick = async () => {
             const video = $('camera');
             if (!video.videoWidth) {
-                $('emotionResult').textContent = 'Start the camera first.';
-                return
+                $('emotionResult').textContent = 'Start the camera or upload a face photo first.';
+                return;
             }
             $('detectEmotion').disabled = true;
             $('emotionResult').textContent = 'Reading your mood...';
@@ -855,66 +961,117 @@
                 if (!blob) {
                     $('emotionResult').textContent = 'Could not capture the camera image.';
                     $('detectEmotion').disabled = false;
-                    return
+                    return;
                 }
                 const form = new FormData();
                 form.append('image', blob, 'camera.jpg');
                 try {
-                    const data = await api('/detect_emotion', {
-                        method: 'POST',
-                        body: form
-                    });
-                    emotion = data.emotion;
-                    $('emotionResult').textContent = emotion + ' · ' + (data.confidence * 100).toFixed(1) + '%'
+                    const data = await api('/detect_emotion', { method: 'POST', body: form });
+                    renderEmotionResult(data);
+                    fetchEmotionSongs(data.emotion, currentLanguage());
                 } catch (error) {
-                    $('emotionResult').textContent = error.message
+                    $('emotionResult').textContent = error.message;
                 } finally {
-                    $('detectEmotion').disabled = false
+                    $('detectEmotion').disabled = false;
                 }
-            }, 'image/jpeg')
+            }, 'image/jpeg', 0.92);
         };
-        $('moodSongs').onclick = () => emotion ? api('/recommend_songs', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-                emotion,
-                language: $('language').value
-            })
-        }).then(data => renderTracks(data.tracks, data.title)).catch(error => showError(error.message)) : $('emotionResult').textContent = 'Read your mood first.';
 
+        $('emotionImageInput').onchange = async () => {
+            const file = $('emotionImageInput').files[0];
+            if (!file) return;
+            if (stream) {
+                stream.getTracks().forEach(t => t.stop());
+                stream = null;
+                $('camera').srcObject = null;
+            }
+            $('camera').classList.add('hidden');
+            $('emotionPreview').src = URL.createObjectURL(file);
+            $('emotionPreview').classList.remove('hidden');
+            $('emotionResult').textContent = 'Reading emotion from photo...';
+            const form = new FormData();
+            form.append('image', file);
+            try {
+                const data = await api('/detect_emotion', { method: 'POST', body: form });
+                renderEmotionResult(data);
+                fetchEmotionSongs(data.emotion, currentLanguage());
+            } catch (error) {
+                $('emotionResult').textContent = error.message;
+            } finally {
+                $('emotionImageInput').value = '';
+            }
+        };
+
+        $('moodSongs').onclick = () => {
+            if (!emotion) {
+                $('emotionResult').textContent = 'Read your mood or upload a face photo first.';
+                return;
+            }
+            fetchEmotionSongs(emotion, currentLanguage());
+        };
+
+        // 03 / Voice search
         function listen() {
             const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
             if (!Speech) {
-                const text = prompt('Type your voice search:');
-                if (text) {
-                    $('voiceResult').textContent = '“' + text + '”';
-                    search(text)
+                const text = prompt('Browser speech recognition is unavailable. Type your voice search:');
+                if (text && text.trim()) {
+                    $('voiceResult').textContent = '“' + text.trim() + '”';
+                    search(text.trim());
                 }
-                return
+                return;
+            }
+            if (recognition) {
+                try { recognition.abort(); } catch (_) {}
             }
             recognition = new Speech();
-            recognition.lang = 'en-IN';
-            recognition.onstart = () => $('voiceResult').textContent = 'Listening...';
-            recognition.onresult = event => {
-                const text = event.results[0][0].transcript;
-                $('voiceResult').textContent = '“' + text + '”';
-                search(text)
+            recognition.lang = VOICE_LOCALES[currentLanguage()] || 'en-IN';
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+            recognition.onstart = () => {
+                $('voiceResult').textContent = 'Listening (' + currentLanguage() + ')...';
+                $('voiceBtn').disabled = true;
             };
-            recognition.onerror = () => $('voiceResult').textContent = 'Could not hear that. Try again.';
-            recognition.start()
+            recognition.onend = () => {
+                $('voiceBtn').disabled = false;
+            };
+            recognition.onresult = event => {
+                const text = event.results[0][0].transcript.trim();
+                $('voiceResult').textContent = '“' + text + '”';
+                search(text);
+            };
+            recognition.onerror = event => {
+                const messages = {
+                    'not-allowed': 'Microphone permission denied.',
+                    'no-speech': 'No speech detected. Try again.',
+                    'audio-capture': 'No microphone found on this device.',
+                };
+                $('voiceResult').textContent = messages[event.error] || 'Could not hear that. Try again.';
+            };
+            recognition.start();
         }
+
         $('voiceBtn').onclick = listen;
-        $('stopVoice').onclick = () => recognition && recognition.stop();
+        $('stopVoice').onclick = () => {
+            if (recognition) {
+                try { recognition.stop(); } catch (_) {}
+            }
+            $('voiceBtn').disabled = false;
+        };
+
+        // 04 / Text search
         $('textBtn').onclick = () => {
             const value = $('textInput').value.trim();
-            value ? search(value) : $('textResult').textContent = 'Enter a search first.'
+            if (!value) {
+                $('textResult').textContent = 'Enter a search first.';
+                return;
+            }
+            search(value, 'textResult');
         };
         $('textInput').onkeydown = event => {
             if (event.key === 'Enter' && !event.shiftKey) {
                 event.preventDefault();
-                $('textBtn').click()
+                $('textBtn').click();
             }
         };
     </script>

@@ -1,0 +1,200 @@
+{
+  "model": "YuNet + SFace (128-D, flip TTA) + Balanced Softmax/Centroid Blend",
+  "classes": 27,
+  "unique_images": 1457,
+  "clean_images_trained": 1305,
+  "filtered_low_quality_or_outliers": 152,
+  "cv_top1_clean": 0.9249,
+  "cv_top3_clean": 0.9739,
+  "all_unique_top1_fit": 0.9334,
+  "all_unique_top3_fit": 0.9574,
+  "hyperparams": {
+    "l2": 0.0003,
+    "scale": 14.0,
+    "blend_softmax": 0.75
+  },
+  "stats": {
+    "duplicates_skipped": 113,
+    "unreadable_skipped": 0,
+    "no_face_fallback": 5
+  },
+  "per_class": {
+    "Akhil": {
+      "clean_samples": 46,
+      "total_unique": 46,
+      "cv_top1": 0.9783
+    },
+    "Allu_Arjun": {
+      "clean_samples": 56,
+      "total_unique": 63,
+      "cv_top1": 0.9107
+    },
+    "Anushka_Shetty": {
+      "clean_samples": 51,
+      "total_unique": 63,
+      "cv_top1": 0.9412
+    },
+    "Bala_Krishna": {
+      "clean_samples": 35,
+      "total_unique": 35,
+      "cv_top1": 0.9429
+    },
+    "Bellamkonda_Sreenivas": {
+      "clean_samples": 20,
+      "total_unique": 25,
+      "cv_top1": 0.8
+    },
+    "Chiranjeevi": {
+      "clean_samples": 54,
+      "total_unique": 57,
+      "cv_top1": 0.9259
+    },
+    "Gopi_Chand": {
+      "clean_samples": 32,
+      "total_unique": 36,
+      "cv_top1": 1.0
+    },
+    "Jr_NTR": {
+      "clean_samples": 62,
+      "total_unique": 67,
+      "cv_top1": 0.8871
+    },
+    "Kajal_Aggarwal": {
+      "clean_samples": 55,
+      "total_unique": 69,
+      "cv_top1": 0.9636
+    },
+    "Mahesh_Babu": {
+      "clean_samples": 49,
+      "total_unique": 55,
+      "cv_top1": 0.9592
+    },
+    "Naga_Chaitanya": {
+      "clean_samples": 52,
+      "total_unique": 57,
+      "cv_top1": 0.9423
+    },
+    "Nagarjuna": {
+      "clean_samples": 61,
+      "total_unique": 65,
+      "cv_top1": 0.9836
+    },
+    "Nani": {
+      "clean_samples": 56,
+      "total_unique": 60,
+      "cv_top1": 0.875
+    },
+    "Nithiin": {
+      "clean_samples": 35,
+      "total_unique": 37,
+      "cv_top1": 0.9143
+    },
+    "Pawan_Kalyan": {
+      "clean_samples": 61,
+      "total_unique": 66,
+      "cv_top1": 0.918
+    },
+    "Prabhas": {
+      "clean_samples": 56,
+      "total_unique": 67,
+      "cv_top1": 0.8036
+    },
+    "Rakul_Preet_Singh": {
+      "clean_samples": 57,
+      "total_unique": 69,
+      "cv_top1": 0.9298
+    },
+    "Ram_Charan": {
+      "clean_samples": 58,
+      "total_unique": 62,
+      "cv_top1": 0.9828
+    },
+    "Ram_Pothineni": {
+      "clean_samples": 33,
+      "total_unique": 43,
+      "cv_top1": 0.7576
+    },
+    "Ravi_Teja": {
+      "clean_samples": 47,
+      "total_unique": 55,
+      "cv_top1": 0.9574
+    },
+    "Sai_Pallavi": {
+      "clean_samples": 57,
+      "total_unique": 64,
+      "cv_top1": 0.9474
+    },
+    "Sudheer_Babu": {
+      "clean_samples": 51,
+      "total_unique": 56,
+      "cv_top1": 0.9412
+    },
+    "Tamannaah": {
+      "clean_samples": 28,
+      "total_unique": 28,
+      "cv_top1": 1.0
+    },
+    "Uday_Kiran": {
+      "clean_samples": 51,
+      "total_unique": 53,
+      "cv_top1": 0.902
+    },
+    "Varun_Tej": {
+      "clean_samples": 34,
+      "total_unique": 41,
+      "cv_top1": 0.8529
+    },
+    "Venkatesh": {
+      "clean_samples": 44,
+      "total_unique": 46,
+      "cv_top1": 0.9773
+    },
+    "Vijay_Deverakonda": {
+      "clean_samples": 64,
+      "total_unique": 72,
+      "cv_top1": 0.9062
+    }
+  },
+  "sample_filtered_paths": [
+    "Allu_Arjun/img15.jpg",
+    "Allu_Arjun/img18.jpg",
+    "Allu_Arjun/img21.jpg",
+    "Allu_Arjun/img23.jpg",
+    "Allu_Arjun/img27.jpg",
+    "Allu_Arjun/img3.jpg",
+    "Allu_Arjun/img70.jpg",
+    "Anushka_Shetty/img1.jpg",
+    "Anushka_Shetty/img10.jpg",
+    "Anushka_Shetty/img12.jpg",
+    "Anushka_Shetty/img13.jpg",
+    "Anushka_Shetty/img14.jpg",
+    "Anushka_Shetty/img19.jpg",
+    "Anushka_Shetty/img2.jpg",
+    "Anushka_Shetty/img21.jpg",
+    "Anushka_Shetty/img22.jpg",
+    "Anushka_Shetty/img33.jpg",
+    "Anushka_Shetty/img7.jpg",
+    "Anushka_Shetty/img8.jpg",
+    "Bellamkonda_Sreenivas/img38.jpg",
+    "Bellamkonda_Sreenivas/img43.jpg",
+    "Bellamkonda_Sreenivas/img69.jpg",
+    "Bellamkonda_Sreenivas/img74.jpg",
+    "Bellamkonda_Sreenivas/img81.jpg",
+    "Chiranjeevi/img24.jpg",
+    "Chiranjeevi/img62.jpg",
+    "Chiranjeevi/img70.jpg",
+    "Gopi_Chand/img37.jpg",
+    "Gopi_Chand/img42.jpg",
+    "Gopi_Chand/img51.jpg",
+    "Gopi_Chand/img52.jpg",
+    "Jr_NTR/img10.jpg",
+    "Jr_NTR/img18.jpg",
+    "Jr_NTR/img26.jpg",
+    "Jr_NTR/img28.jpg",
+    "Jr_NTR/img60.jpg",
+    "Kajal_Aggarwal/img10.jpg",
+    "Kajal_Aggarwal/img11.jpg",
+    "Kajal_Aggarwal/img13.jpg",
+    "Kajal_Aggarwal/img15.jpg"
+  ]
+}

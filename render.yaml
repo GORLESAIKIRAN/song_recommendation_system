@@ -3,8 +3,8 @@ services:
     name: raga-song-recommendation
     runtime: python
     plan: free
-    buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 1 --timeout 120 app:app
+    buildCommand: pip install -r requirements.txt && python -c "import app; ok = app._ensure_sface_model(); assert ok, 'Failed to download face recognition models'"
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120 app:app
     healthCheckPath: /health
     envVars:
       - key: SPOTIPY_CLIENT_ID
