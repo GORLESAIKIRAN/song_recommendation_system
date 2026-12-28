@@ -23,8 +23,12 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Verify pre-installed Android SDK
+        run: |
+          SDK_DIR="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          echo "ANDROID_HOME=$SDK_DIR"
+          ls -la "$SDK_DIR"
+          echo "sdk.dir=$SDK_DIR" > android_app/local.properties
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
