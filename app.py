@@ -931,6 +931,33 @@ def home():
     return send_from_directory(ROOT, "index.html")
 
 
+@app.route("/manifest.json")
+def manifest():
+    resp = send_from_directory(
+        ROOT / "static", "manifest.json", mimetype="application/manifest+json"
+    )
+    resp.headers["Cache-Control"] = "no-cache"
+    return resp
+
+
+@app.route("/sw.js")
+def service_worker():
+    resp = send_from_directory(
+        ROOT / "static", "sw.js", mimetype="application/javascript"
+    )
+    resp.headers["Service-Worker-Allowed"] = "/"
+    resp.headers["Cache-Control"] = "no-cache"
+    return resp
+
+
+@app.route("/apple-touch-icon.png")
+@app.route("/favicon.ico")
+def app_icon():
+    return send_from_directory(
+        ROOT / "static" / "icons", "apple-touch-icon.png", mimetype="image/png"
+    )
+
+
 @app.route("/health")
 def health():
     configured = bool(

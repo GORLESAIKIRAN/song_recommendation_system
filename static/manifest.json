@@ -1,0 +1,62 @@
+{
+  "name": "GSK RAGA SYSTEM",
+  "short_name": "GSK RAGA",
+  "description": "AI song discovery: celebrity recognition, emotion detection, voice & text search in Telugu, Hindi, and English.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#123c35",
+  "theme_color": "#123c35",
+  "categories": ["music", "entertainment"],
+  "icons": [
+    {
+      "src": "/static/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Celebrity Lens",
+      "short_name": "Celebrity",
+      "description": "Recognise a celebrity portrait and find hit songs",
+      "url": "/#celebrity",
+      "icons": [{ "src": "/static/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Face & Feeling",
+      "short_name": "Emotion",
+      "description": "Detect mood from camera or photo",
+      "url": "/#emotion",
+      "icons": [{ "src": "/static/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Voice Search",
+      "short_name": "Voice",
+      "description": "Speak a celebrity, mood, or song idea",
+      "url": "/#voice",
+      "icons": [{ "src": "/static/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Text Search",
+      "short_name": "Search",
+      "description": "Type a celebrity, feeling, or song",
+      "url": "/#search",
+      "icons": [{ "src": "/static/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

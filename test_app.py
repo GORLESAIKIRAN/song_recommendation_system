@@ -89,6 +89,26 @@ class RagaAppTests(unittest.TestCase):
                 resp = client.get(f"/static/images/{name}")
                 self.assertEqual(resp.status_code, 200, f"Missing static image: {name}")
 
+    def test_pwa_manifest_service_worker_and_icons_served(self):
+        with app.app.test_client() as client:
+            manifest = client.get("/manifest.json")
+            self.assertEqual(manifest.status_code, 200)
+            mdata = manifest.get_json()
+            self.assertEqual(mdata["display"], "standalone")
+            self.assertGreaterEqual(len(mdata["icons"]), 3)
+            sw = client.get("/sw.js")
+            self.assertEqual(sw.status_code, 200)
+            self.assertEqual(sw.headers.get("Service-Worker-Allowed"), "/")
+            for path in (
+                "/apple-touch-icon.png",
+                "/favicon.ico",
+                "/static/icons/icon-192.png",
+                "/static/icons/icon-512.png",
+                "/static/icons/icon-maskable-512.png",
+            ):
+                resp = client.get(path)
+                self.assertEqual(resp.status_code, 200, f"Missing PWA asset: {path}")
+
     def test_all_27_celebrities_have_display_and_hints(self):
         dataset_dirs = sorted(
             d.name for d in (ROOT / "dataset").iterdir() if d.is_dir()

@@ -1,0 +1,67 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'android_app/**'
+      - '.github/workflows/build-android-apk.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build GSK Raga APK
+        working-directory: android_app
+        run: |
+          gradle assembleDebug --no-daemon --stacktrace
+          cp app/build/outputs/apk/debug/app-debug.apk ../GSK-Raga.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GSK-Raga-APK
+          path: GSK-Raga.apk
+
+      - name: Publish APK Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-v1.0
+          name: GSK RAGA Android App (v1.0)
+          body: |
+            Installable Android APK for **GSK RAGA SYSTEM** (`https://raga-song-recommendation.onrender.com/`).
+
+            **Features:**
+            - Celebrity face recognition (27 Telugu stars)
+            - Facial emotion detection (live front/back camera + photo upload)
+            - Voice search (Telugu, Hindi, English)
+            - Text search with language filter
+            - Spotify links & 30-second audio previews
+
+            **How to install on Android:**
+            1. Download `GSK-Raga.apk` below.
+            2. Open it and allow "Install unknown apps" when prompted.
+            3. Launch **GSK RAGA** from your home screen!
+          files: GSK-Raga.apk
+          prerelease: false
+          make_latest: true

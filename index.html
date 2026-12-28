@@ -3,7 +3,15 @@
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#123c35">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="GSK RAGA">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/static/icons/apple-touch-icon.png">
     <title>GSK RAGA SYSTEM | AI song discovery</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap');
@@ -64,6 +72,61 @@
         .status {
             font-size: .82rem;
             color: #d7f3e4;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .install-btn {
+            background: linear-gradient(135deg, #f1bd55, #ec765f);
+            color: #17211f;
+            border: 0;
+            border-radius: 999px;
+            padding: 8px 14px;
+            font: 700 .8rem 'DM Sans', sans-serif;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .2);
+            white-space: nowrap;
+        }
+
+        .install-btn:hover {
+            opacity: .94;
+        }
+
+        .bottom-nav {
+            display: none;
+        }
+
+        .ios-sheet {
+            position: fixed;
+            left: 16px;
+            right: 16px;
+            bottom: calc(82px + env(safe-area-inset-bottom));
+            background: #123c35;
+            color: #fff;
+            border: 1px solid #f1bd55;
+            border-radius: 18px;
+            padding: 16px 18px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, .35);
+            z-index: 90;
+            font-size: .88rem;
+            line-height: 1.45;
+        }
+
+        .ios-sheet strong {
+            color: #ffd166;
+        }
+
+        .ios-sheet button {
+            margin-top: 10px;
+            background: #f1bd55;
+            color: #123c35;
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: .8rem;
         }
 
         main {
@@ -548,20 +611,70 @@
 
         @media(max-width:760px) {
             header {
-                padding: 18px;
+                padding: calc(14px + env(safe-area-inset-top)) 16px 14px;
+                position: sticky;
+                top: 0;
+                z-index: 50;
+            }
+            .status {
+                display: none;
             }
             main {
-                padding: 32px 16px;
+                padding: 24px 14px calc(92px + env(safe-area-inset-bottom));
             }
             .grid,
             .song-list {
                 grid-template-columns: 1fr;
             }
             .card {
-                min-height: 320px;
+                min-height: 310px;
+                padding: 20px;
+                scroll-margin-top: 76px;
+            }
+            button,
+            .file-label {
+                min-height: 44px;
+                font-size: .86rem;
             }
             .dock {
-                padding: 20px;
+                padding: 18px;
+                scroll-margin-top: 76px;
+            }
+            .bottom-nav {
+                position: fixed;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                z-index: 80;
+                display: grid;
+                grid-template-columns: repeat(5, 1fr);
+                background: rgba(18, 60, 53, .97);
+                border-top: 2px solid #f1bd55;
+                padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+                backdrop-filter: blur(10px);
+                box-shadow: 0 -8px 24px rgba(18, 60, 53, .22);
+            }
+            .bottom-nav a {
+                color: #d7f3e4;
+                text-decoration: none;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 2px;
+                padding: 6px 2px;
+                border-radius: 10px;
+                font-size: .68rem;
+                font-weight: 700;
+                letter-spacing: .02em;
+            }
+            .bottom-nav a .nav-ic {
+                font-size: 1.15rem;
+                line-height: 1;
+            }
+            .bottom-nav a.active {
+                color: #ffd166;
+                background: rgba(255, 255, 255, .1);
             }
         }
     </style>
@@ -570,7 +683,10 @@
 <body>
     <header>
         <div class="brand"><b>GSK</b> RAGA</div>
-        <div class="status" id="status">Connecting to your music desk...</div>
+        <div class="header-right">
+            <div class="status" id="status">Connecting to your music desk...</div>
+            <button type="button" id="installAppBtn" class="install-btn">Install App</button>
+        </div>
     </header>
     <main>
         <div class="intro-row">
@@ -595,7 +711,7 @@
         </div>
 
         <section class="grid">
-            <article class="card">
+            <article class="card" id="celebrity">
                 <div>
                     <span class="num">01 / LOOK <span class="badge" id="celebCountBadge">27 stars</span></span>
                     <h2>Celebrity lens</h2>
@@ -613,7 +729,7 @@
                 </div>
             </article>
 
-            <article class="card">
+            <article class="card" id="emotion">
                 <div>
                     <span class="num">02 / FEEL</span>
                     <h2>Face &amp; feeling</h2>
@@ -622,6 +738,7 @@
                     <img id="emotionPreview" class="media-box hidden" alt="Selected emotion portrait">
                     <div class="actions">
                         <button type="button" id="startCamera">Start camera</button>
+                        <button type="button" class="secondary" id="switchCamera">Flip</button>
                         <button type="button" class="secondary" id="detectEmotion">Read mood</button>
                         <button type="button" class="secondary" id="stopCamera">Stop</button>
                         <input id="emotionImageInput" type="file" accept="image/*">
@@ -635,7 +752,7 @@
                 </div>
             </article>
 
-            <article class="card">
+            <article class="card" id="voice">
                 <div>
                     <span class="num">03 / SAY</span>
                     <h2>Voice search</h2>
@@ -648,7 +765,7 @@
                 </div>
             </article>
 
-            <article class="card">
+            <article class="card" id="search">
                 <div>
                     <span class="num">04 / TYPE</span>
                     <h2>Text search</h2>
@@ -677,6 +794,21 @@
             <div>&copy; 2026 GSK RAGA SYSTEM. All rights reserved.</div>
         </footer>
     </main>
+
+    <div id="iosInstallSheet" class="ios-sheet hidden" role="dialog" aria-label="Install GSK RAGA app">
+        <div><strong>Install GSK RAGA on your phone:</strong><br>
+        On <strong>Android (Chrome)</strong>: tap the <strong>&#8942;</strong> menu &rarr; <strong>Install app</strong> / <strong>Add to Home screen</strong>.<br>
+        On <strong>iPhone (Safari)</strong>: tap <strong>Share</strong> &rarr; <strong>Add to Home Screen</strong>.</div>
+        <button type="button" id="closeIosSheet">Got it</button>
+    </div>
+
+    <nav class="bottom-nav" aria-label="Quick navigation">
+        <a href="#celebrity" class="active"><span class="nav-ic">&#128247;</span>Celebrity</a>
+        <a href="#emotion"><span class="nav-ic">&#128522;</span>Emotion</a>
+        <a href="#voice"><span class="nav-ic">&#127908;</span>Voice</a>
+        <a href="#search"><span class="nav-ic">&#128269;</span>Search</a>
+        <a href="#resultsDock"><span class="nav-ic">&#127925;</span>Songs</a>
+    </nav>
 
     <script>
         const $ = id => document.getElementById(id);
@@ -773,6 +905,9 @@
                 list.append(item);
             });
             $('songResult').replaceChildren(list);
+            if (window.innerWidth <= 760) {
+                $('resultsDock').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
         }
 
         async function api(path, options) {
@@ -924,17 +1059,28 @@
             }
         }
 
-        $('startCamera').onclick = async () => {
+        let facingMode = 'user';
+
+        async function openCamera() {
             try {
                 if (stream) stream.getTracks().forEach(t => t.stop());
-                stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                stream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: { ideal: facingMode } },
+                    audio: false,
+                });
                 $('emotionPreview').classList.add('hidden');
                 $('camera').classList.remove('hidden');
                 $('camera').srcObject = stream;
-                $('emotionResult').textContent = 'Camera ready. Click Read mood.';
+                $('emotionResult').textContent = 'Camera ready (' + (facingMode === 'user' ? 'front' : 'back') + '). Tap Read mood.';
             } catch (error) {
                 $('emotionResult').textContent = 'Camera permission denied. Try Upload face instead.';
             }
+        }
+
+        $('startCamera').onclick = openCamera;
+        $('switchCamera').onclick = () => {
+            facingMode = facingMode === 'user' ? 'environment' : 'user';
+            if (stream) openCamera();
         };
 
         $('stopCamera').onclick = () => {
@@ -1074,6 +1220,47 @@
                 $('textBtn').click();
             }
         };
+
+        // Mobile bottom navigation active highlight
+        document.querySelectorAll('.bottom-nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.querySelectorAll('.bottom-nav a').forEach(a => a.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+
+        // PWA Install prompt + Service Worker registration
+        let deferredInstallPrompt = null;
+        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        if (isStandalone) {
+            $('installAppBtn').classList.add('hidden');
+        }
+        window.addEventListener('beforeinstallprompt', event => {
+            event.preventDefault();
+            deferredInstallPrompt = event;
+            $('installAppBtn').classList.remove('hidden');
+        });
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            $('installAppBtn').classList.add('hidden');
+            $('iosInstallSheet').classList.add('hidden');
+        });
+        $('installAppBtn').onclick = async () => {
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                await deferredInstallPrompt.userChoice;
+                deferredInstallPrompt = null;
+            } else {
+                $('iosInstallSheet').classList.toggle('hidden');
+            }
+        };
+        $('closeIosSheet').onclick = () => $('iosInstallSheet').classList.add('hidden');
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
+            });
+        }
     </script>
 </body>
 
